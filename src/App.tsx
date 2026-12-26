@@ -57,7 +57,7 @@ export function App() {
           </Routes>
         </main>
         <Footer />
-        <WaitlistModal isOpen={waitlistOpen} defaultPlan={selectedPlan} onClose={() => setWaitlistOpen(false)} />
+        <WaitlistModal isOpen={waitlistOpen} defaultPlan={selectedPlan} defaultEmail={prefillEmail} onClose={() => setWaitlistOpen(false)} />
       </div>
     </BrowserRouter>
   );
