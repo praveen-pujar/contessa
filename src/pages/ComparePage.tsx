@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { trackEvent } from "../lib/analytics";
 
 interface ComparePageProps {
   onOpenWaitlist: (plan?: string) => void;
@@ -32,12 +33,14 @@ export function ComparePage({ onOpenWaitlist }: ComparePageProps) {
 
   const toggleCard = (id: string) => {
     setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
+    trackEvent("compare_rival_viewed", { rivalId: id });
   };
 
   const jumpToRival = (id: string) => {
     setExpanded((prev) => ({ ...prev, [id]: true }));
     const el = document.getElementById(`rival-${id}`);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    trackEvent("compare_rival_viewed", { rivalId: id });
   };
 
   return (

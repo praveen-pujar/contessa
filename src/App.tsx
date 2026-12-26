@@ -13,19 +13,28 @@ import { ComparePage } from "./pages/ComparePage";
 import { DocsPage } from "./pages/DocsPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
+import { initAnalytics, trackPageView, trackEvent } from "./lib/analytics";
+
+initAnalytics();
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    trackPageView(pathname);
+  }, [pathname]);
   return null;
 }
 
 export function App() {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState("Solo");
+  const [prefillEmail, setPrefillEmail] = useState("");
 
-  const openWaitlist = (plan = "Solo") => {
+  const openWaitlist = (plan = "Solo", email = "") => {
+    trackEvent("waitlist_modal_opened", { plan });
     setSelectedPlan(plan);
+    setPrefillEmail(email);
     setWaitlistOpen(true);
   };
 

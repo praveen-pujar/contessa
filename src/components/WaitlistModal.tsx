@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { trackEvent } from "../lib/analytics";
 
 interface WaitlistModalProps {
   isOpen: boolean;
@@ -51,6 +52,7 @@ export function WaitlistModal({ isOpen, defaultPlan, defaultEmail = "", onClose 
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not submit waitlist.");
+      trackEvent("waitlist_submitted", { plan, country, isSolo, isEnterprise });
       setSubmitted(true);
       setName("");
       setCountry("");
