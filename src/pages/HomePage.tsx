@@ -353,10 +353,10 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
           {[
-            { name: "Solo", price: "$29", unit: "/mo", desc: "For independent builders running local pods.", items: ["• 10-Agent Contessa Pod", "• Up to 3 parallel worktrees", "• Local Ollama / vLLM + BYO-Key"], cta: "Select Solo", pop: false },
-            { name: "Pro Workstation", price: "$149", unit: "/mo", desc: "Full multi-device triage & video verification.", items: ["• Unlimited parallel worktrees", "• 1080p Playwright + Ed25519 seals", "• iOS, Android & Watch Companion"], cta: "Select Pro", pop: true },
-            { name: "Studio Pod", price: "$399–$699", unit: "/mo", desc: "High-throughput pods for product studios.", items: ["• Shared Jocasta Storage Fabric", "• Custom Policy Gate presets", "• Priority Wave 1 onboarding"], cta: "Select Studio", pop: false },
-            { name: "Enterprise", price: "$49", unit: "/seat", desc: "Air-gapped deployment & audit trails.", items: ["• SAML SSO & hardware key signing", "• Self-hosted model routing", "• Dedicated SLA & compliance"], cta: "Contact Sales", pop: false },
+            { name: "Founder Mode", price: "$0", unit: "/forever", desc: "Free Open Core for solo builders & OSS contributors.", items: ["• Top-Bezel Contessa Notch HUD", "• Isolated Git Worktree engine", "• Local SQLite + BYO-API Keys"], cta: "Start Free", pop: false },
+            { name: "Pro Lead", price: "$19", unit: "/mo", desc: "₹1,299/mo India PPP. For tech leads & fast transitioners.", items: ["• Everything in Founder Mode", "• Apollo 1080p Video Proof Decks", "• Plannotator Plan Interception", "• L6 Socratic Interview Drills"], cta: "Select Pro Lead", pop: true },
+            { name: "Team Studio", price: "$39", unit: "/seat/mo", desc: "₹2,499/seat India PPP. For high-velocity product pods.", items: ["• Everything in Pro Lead", "• Shared Team Coding DNA Sync", "• Multi-Pod Worktree Review Deck", "• Midas Meeting Audio Triage"], cta: "Select Team Studio", pop: false },
+            { name: "Enterprise Sovereign", price: "$79", unit: "/seat/mo", desc: "Annual contract for air-gapped & CISO-governed orgs.", items: ["• AIRGAP_STRICT=1 Zero Egress", "• Okta / SAML SSO & Manager RBAC", "• SOC 2 / Vanta Evidence Ledgers"], cta: "Contact Sales", pop: false },
           ].map((p) => (
             <div
               key={p.name}
@@ -367,7 +367,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
             >
               {p.pop && (
                 <span className="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold">
-                  Most Popular
+                  Popular
                 </span>
               )}
               <div>

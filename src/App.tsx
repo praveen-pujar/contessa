@@ -28,10 +28,10 @@ function ScrollToTop() {
 
 export function App() {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState("Solo");
+  const [selectedPlan, setSelectedPlan] = useState("Founder Mode");
   const [prefillEmail, setPrefillEmail] = useState("");
 
-  const openWaitlist = (plan = "Solo", email = "") => {
+  const openWaitlist = (plan = "Founder Mode", email = "") => {
     trackEvent("waitlist_modal_opened", { plan });
     setSelectedPlan(plan);
     setPrefillEmail(email);
@@ -51,7 +51,7 @@ export function App() {
             <Route path="/agents" element={<AgentsPage onOpenWaitlist={openWaitlist} />} />
             <Route path="/licensing" element={<LicensingPage onOpenWaitlist={openWaitlist} />} />
             <Route path="/compare" element={<ComparePage onOpenWaitlist={openWaitlist} />} />
-            <Route path="/docs" element={<DocsPage />} />
+            <Route path="/docs" element={<DocsPage onOpenWaitlist={openWaitlist} />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
           </Routes>

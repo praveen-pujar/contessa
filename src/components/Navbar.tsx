@@ -51,7 +51,7 @@ export function Navbar({ onOpenWaitlist }: NavbarProps) {
             </Link>
             <button
               type="button"
-              onClick={() => onOpenWaitlist("Solo")}
+              onClick={() => onOpenWaitlist("Founder Mode")}
               className="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-sm font-medium shadow-sm hover:bg-primary transition-all active:scale-[0.98]"
             >
               Join Waitlist

@@ -15,11 +15,11 @@ export function LicensingPage({ onOpenWaitlist }: LicensingPageProps) {
   const [isPpp, setIsPpp] = useState(false);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
-  const tiers = [
-    { name: "Solo", seat: "1 Seat", std: "$29", ppp: "$14.50", unit: "/mo", desc: "For independent AI engineers, researchers, and solo builders.", note: "Billed monthly. Cancel anytime.", items: ["Full local & cloud workstation", "Unlimited BYO-API keys", "Offline Ollama & local GGUF", "Up to 3 concurrent agent runs"], cta: "Start Solo", pop: false },
-    { name: "Pro Workstation", seat: "1 Seat", std: "$149", ppp: "$74.50", unit: "/mo", desc: "For staff engineers & architects shipping verified agentic systems.", note: "Includes deterministic replay & sandboxes.", items: ["Everything in Solo", "Unlimited concurrent agent runs", "Hardware-isolated micro-VM verification", "Time-travel trace & diff inspector"], cta: "Choose Pro Workstation", pop: true },
-    { name: "Studio Pod", seat: "5–10 Seats", std: "$399–$699", ppp: "$199–$349", unit: "/mo", desc: "For product pods & AI startups collaborating on shared pipelines.", note: "Tiered by pod size (5 or 10 seats).", items: ["Everything in Pro Workstation", "Shared verification suites & evals", "Instant self-serve seat transfers", "Team prompt & agent registry"], cta: "Configure Studio Pod", pop: false },
-    { name: "Enterprise", seat: "25+ Seats", std: "$49", ppp: "$49", unit: "/seat/mo", desc: "For organizations requiring air-gapped VPCs, SAML SSO, and SLAs.", note: "Annual volume agreement.", items: ["Everything in Studio Pod", "SAML 2.0 / OIDC & SCIM provisioning", "Self-hosted & air-gapped deployment", "Dedicated solutions architect & SLA"], cta: "Contact Sales", pop: false },
+const tiers = [
+    { name: "Founder Mode", seat: "1 Seat", std: "$0", ppp: "₹0", unit: "/forever", desc: "Free Open Core for solo engineers and OSS builders.", note: "Zero credit card required.", items: ["Top-Bezel Contessa Notch HUD", "Isolated Git Worktree engine", "Unlimited BYO-API keys", "Local SQLite + Offline Ollama"], cta: "Start Free", pop: false },
+    { name: "Pro Lead", seat: "1 Seat", std: "$19", ppp: "₹1,299", unit: "/mo", desc: "For tech leads & architects shipping verified systems.", note: "50% India PPP applied automatically.", items: ["Everything in Founder Mode", "Apollo 1080p Playwright Video Proofs", "Plannotator Pre-Code Plan Interception", "L6 Socratic Interview Drills"], cta: "Choose Pro Lead", pop: true },
+    { name: "Team Studio", seat: "5–50 Seats", std: "$39", ppp: "₹2,499", unit: "/seat/mo", desc: "For product pods collaborating on shared pipelines.", note: "Instant self-serve seat transfers.", items: ["Everything in Pro Lead", "Shared Team Coding DNA Sync", "Multi-Pod Worktree Review Deck", "Midas Zero-Bot Meeting Triage"], cta: "Configure Team Studio", pop: false },
+    { name: "Enterprise Sovereign", seat: "25+ Seats", std: "$79", ppp: "$79", unit: "/seat/mo", desc: "For orgs requiring air-gapped VPCs, SAML SSO, and SLAs.", note: "Annual volume agreement.", items: ["Everything in Team Studio", "AIRGAP_STRICT=1 Zero Cloud Egress", "Okta SAML 2.0 / SCIM & Manager RBAC", "Automated SOC 2 / Vanta Evidence"], cta: "Contact Sales", pop: false },
   ];
 
   return (

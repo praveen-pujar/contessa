@@ -154,10 +154,10 @@ export function WaitlistModal({ isOpen, defaultPlan, defaultEmail = "", onClose 
                   className="w-full rounded-lg border border-outline-variant bg-surface-container-lowest text-sm text-on-surface px-3.5 py-2.5"
                   required
                 >
-                  <option value="Solo">Solo</option>
-                  <option value="Pro Workstation">Pro Workstation</option>
-                  <option value="Studio Pod">Studio Pod</option>
-                  <option value="Enterprise">Enterprise</option>
+                  <option value="Founder Mode">Founder Mode ($0)</option>
+                  <option value="Pro Lead">Pro Lead ($19/mo)</option>
+                  <option value="Team Studio">Team Studio ($39/seat)</option>
+                  <option value="Enterprise Sovereign">Enterprise Sovereign ($79/seat)</option>
                 </select>
               </div>
               {errorMsg && <p className="text-xs text-red-600 font-medium">{errorMsg}</p>}

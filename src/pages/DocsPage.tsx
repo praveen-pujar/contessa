@@ -7,7 +7,11 @@ const DOC_SECTIONS = [
   { id: "cli-reference", icon: "terminal", label: "CLI Reference" },
 ];
 
-export function DocsPage() {
+interface DocsPageProps {
+  onOpenWaitlist: (plan?: string) => void;
+}
+
+export function DocsPage({ onOpenWaitlist }: DocsPageProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string>("getting-started");
 
@@ -99,24 +103,27 @@ export function DocsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
-                { id: "mac", icon: "laptop_mac", title: "macOS (Apple Silicon)", arch: "arm64", desc: "Install the signed universal binary via Homebrew or download the .dmg bundle directly.", cmd: "brew install contessa-ai/tap/contessa" },
-                { id: "win", icon: "desktop_windows", title: "Windows 11 (WSL2)", arch: "x64", desc: "Install via WinGet. Automatically configures the local WSL2 container bridge.", cmd: "winget install ContessaAI.Workstation" },
+                { id: "mac", icon: "laptop_mac", title: "macOS (Apple Silicon)", arch: "arm64 .dmg", desc: "Native Tauri v2 universal binary (~15MB). Rolling out in Wave 1 Closed Alpha." },
+                { id: "win", icon: "desktop_windows", title: "Windows 11 (x64 / ARM64)", arch: "x64 .msi", desc: "Native Rust desktop companion (~15MB) with bare-metal Git Worktrees." },
               ].map((os) => (
-                <div key={os.id} className="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-6 shadow-sm">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="material-symbols-outlined text-primary">{os.icon}</span>
-                      <h3 className="text-base font-semibold text-on-surface">{os.title}</h3>
+                <div key={os.id} className="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-6 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="material-symbols-outlined text-primary">{os.icon}</span>
+                        <h3 className="text-base font-semibold text-on-surface">{os.title}</h3>
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant text-[11px] font-semibold">{os.arch}</span>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant text-[11px] font-semibold">{os.arch}</span>
+                    <p className="text-sm text-on-surface-variant mb-4">{os.desc}</p>
                   </div>
-                  <p className="text-sm text-on-surface-variant mb-4">{os.desc}</p>
-                  <div className="relative bg-inverse-surface text-inverse-on-surface rounded-lg p-3.5 font-mono text-xs overflow-x-auto">
-                    <code>{os.cmd}</code>
-                    <button type="button" onClick={() => copy(os.id, os.cmd)} className="absolute right-2.5 top-2.5 p-1 rounded bg-white/10 hover:bg-white/20 text-white">
-                      <span className="material-symbols-outlined text-[16px]">{copiedId === os.id ? "check" : "content_copy"}</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenWaitlist("Founder Mode")}
+                    className="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary text-xs font-medium hover:bg-primary transition-colors"
+                  >
+                    Request Wave 1 Alpha Installer →
+                  </button>
                 </div>
               ))}
             </div>

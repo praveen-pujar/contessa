@@ -71,7 +71,7 @@ export function TermsPage() {
           </div>
           <div className="bg-surface-container-low/80 border border-outline-variant/40 rounded-xl p-5">
             <p className="text-xs text-on-surface-variant mb-3">Need a signed Data Processing Addendum (DPA) or custom enterprise master agreement?</p>
-            <a className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline" href="mailto:legal@contessa.ai">
+            <a className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline" href="mailto:contessacouncil@gmail.com">
               <span>Contact Legal Team</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
