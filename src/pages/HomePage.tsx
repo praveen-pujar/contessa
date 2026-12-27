@@ -18,20 +18,17 @@ const POD_AGENTS = [
 ];
 
 const INITIAL_GATES = [
-  { title: "Require 1080p Video Proof", desc: "Block merge until Apollo signs trace", enabled: true },
-  { title: "Biometric Mobile Sign-Off", desc: "FaceID / TouchID for production PRs", enabled: true },
-  { title: "Zero-Secret Exfiltration Gate", desc: "Halt if .env or keys appear in diff", enabled: true },
-  { title: "Database Migration Lock", desc: "Manual review for schema alterations", enabled: true },
-  { title: "Auto-Merge Patch Dependencies", desc: "Allow Apollo to bump minor semver", enabled: false },
-  { title: "Smartwatch Escalation", desc: "Ping wrist if CI stalls > 5 minutes", enabled: true },
+  { icon: "movie", title: "Require 1080p Video Proof", desc: "Block merge until Apollo signs trace", enabled: true },
+  { icon: "fingerprint", title: "Biometric Mobile Sign-Off", desc: "FaceID / TouchID for production PRs", enabled: true },
+  { icon: "security", title: "Zero-Secret Exfiltration Gate", desc: "Halt if .env or keys appear in diff", enabled: true },
+  { icon: "database", title: "Database Migration Lock", desc: "Manual review for schema alterations", enabled: true },
 ];
 
 const FAQS = [
-  { q: "Does Contessa upload my source code to the cloud?", a: "No. All Git worktrees, Playwright video recordings, and Jocasta SQLite state remain strictly on your local workstation. If you use local Ollama or vLLM, zero bytes leave your machine." },
-  { q: "How do Playwright video proofs work?", a: "When Apollo finishes running your test suite, it hashes the 1080p video artifact and test stdout, signing the bundle with your workstation's local key before notifying your phone or watch." },
+  { q: "Does Contessa upload my source code to the cloud?", a: "No. All Git worktrees, Playwright video recordings, and Nova SQLite state remain strictly on your local workstation. If you use local Ollama or vLLM, zero bytes leave your machine." },
+  { q: "How do Playwright video proofs work?", a: "When Apollo finishes running your test suite, it hashes the 1080p video artifact and test stdout, signing the bundle with your workstation's local key before notifying your desktop or team channel." },
   { q: "Which models can I connect via BYO-Brain?", a: "You can connect Claude, DeepSeek, GPT, Gemini, Mistral, Qwen via your own API keys, or run completely offline with local Ollama / vLLM weights." },
   { q: "How does the 10-agent pod avoid Git merge conflicts?", a: "Iris, the Worktree Director, isolates every task in its own parallel Git worktree and coordinates atomic multi-file rebases before any branch is queued for Apollo verification." },
-  { q: "Can I approve or reject PRs from my phone or smartwatch?", a: "Yes. Once Apollo seals the 1080p Playwright video proof, you receive an encrypted push notification on iOS, Android, or your smartwatch companion for one-tap biometric sign-off." },
   { q: "What is included in the 50% Emerging SMB & India PPP discount?", a: "Eligible teams and independent builders in qualifying regions receive 50% off Solo, Pro Workstation, and Studio Pod licensing with full access to the 10-agent pod, BYO-Brain routing, and video proofs." },
 ];
 
@@ -82,7 +79,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
             </div>
           </div>
 
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-3xl mx-auto text-center animate-fade-up relative">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/40 shadow-sm mb-6">
               <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
               <span className="text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">
@@ -96,7 +93,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
                   The Autonomous AGI Pod That <em className="italic">Finishes Your Work</em> While You Step Away.
                 </h1>
                 <p className="text-base text-on-surface-variant max-w-2xl mx-auto mb-9 leading-relaxed">
-                  A 10-agent engineering pod running natively on your machine. Bring your own frontier or local model, isolate every task in parallel Git worktrees, and review cryptographically verified 1080p Playwright video proofs from any device.
+                  A 10-agent engineering pod running natively on your machine. Bring your own frontier or local model, isolate every task in parallel Git worktrees, and review cryptographically verified 1080p Playwright video proofs.
                 </p>
               </>
             ) : (
@@ -117,7 +114,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <button
                 type="button"
-                onClick={() => onOpenWaitlist("Solo")}
+                onClick={() => onOpenWaitlist("Founder Mode")}
                 className="w-full sm:w-auto px-6 py-3 rounded-lg bg-primary-container text-on-primary text-sm font-medium shadow-sm hover:bg-primary transition-all inline-flex items-center justify-center gap-2"
               >
                 <span>Request Workstation Access</span>
@@ -131,6 +128,13 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
                 <span>See How It Works</span>
               </a>
             </div>
+
+            {/* Contessa Mascot */}
+            <img
+              src="/images/contessa.png"
+              alt="Contessa Mascot"
+              className="hidden md:block absolute -right-12 lg:-right-24 top-12 w-32 h-32 lg:w-36 lg:h-36 object-contain mascot-editorial-glow pointer-events-none animate-float-slow bg-transparent"
+            />
           </div>
 
           {/* Floating Glassmorphic UI Widgets */}
@@ -142,7 +146,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
                     <span className="material-symbols-outlined text-[18px]">account_tree</span>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-on-surface">J.A.R.V.I.S. Worktree Orchestrator</p>
+                    <p className="text-sm font-medium text-on-surface">Iris Worktree Orchestrator</p>
                     <p className="text-xs text-on-surface-variant">3 isolated branches running in parallel</p>
                   </div>
                 </div>
@@ -155,7 +159,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-on-surface font-medium">wt/stripe-webhook-retry</span>
-                  <span className="text-on-surface-variant">Queued for E.D.I.T.H.</span>
+                  <span className="text-on-surface-variant">Queued for Apollo</span>
                 </div>
               </div>
             </div>
@@ -167,7 +171,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
                     <span className="material-symbols-outlined text-[18px]">verified</span>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-on-surface">E.D.I.T.H. Verification Seal</p>
+                    <p className="text-sm font-medium text-on-surface">Apollo Verification Seal</p>
                     <p className="text-xs text-on-surface-variant">PR #402 · Ed25519 Signed Proof</p>
                   </div>
                 </div>
@@ -187,20 +191,25 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
 
       {/* Native Runtimes & BYO-Brain */}
       <section className="py-20 px-4 max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-12 relative">
           <p className="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">Native Runtimes &amp; BYO-Brain</p>
           <h2 className="font-serif text-3xl md:text-4xl font-medium text-on-surface mb-3">Runs where you work. Thinks with any model.</h2>
-          <p className="text-sm text-on-surface-variant">Zero cloud lock-in. Execute locally on desktop hardware, triage from your phone or watch, and route tasks across frontier APIs or local weights.</p>
+          <p className="text-sm text-on-surface-variant">Zero cloud lock-in. Execute locally on desktop hardware and route tasks across frontier APIs or local Ollama weights.</p>
+          
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWNyZ31ZYuMeCo-cu65JScuyzqMzHwGMqebmV2_00eXOjjoGrZC4CL72XH7_jrYWYhLVOmMJOOQ3MnRV1phqsBPzAeS22JWS1PFRNg1gsHwhAw7PeQ9ofK1miDYSxuHsRsnrSjqlyqq2mZL3hxh5lElyBZbxeyL13YJaW2yLMR-9M7rl1vdlqHWAdUDWAwGPkJEgy10t0d7-ohnNZaPF85-_y8nDGuS6olHD31L59tivectj15qN4"
+            alt="Contessa Raising Hand"
+            className="hidden md:block absolute -right-12 lg:-right-24 top-0 w-28 h-28 lg:w-32 lg:h-32 object-contain mix-blend-multiply pointer-events-none animate-float-slow bg-transparent"
+          />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 max-w-4xl mx-auto">
           {[
-            { icon: "desktop_windows", title: "Windows", desc: "Native x64 & ARM64 runtime with WSL2 worktree isolation and GPU acceleration." },
-            { icon: "laptop_mac", title: "macOS", desc: "Apple Silicon native binary with unified memory optimization and Metal inference." },
-            { icon: "smartphone", title: "Smartphone (iOS & Android)", desc: "Encrypted push triage, 1080p video proof playback, and one-tap merge approvals." },
-            { icon: "watch", title: "Smartwatch Companion", desc: "Glanceable build status, policy gate alerts, and biometric sign-off from your wrist." },
+            { icon: "desktop_windows", title: "Windows 11 (WSL2)", desc: "Native x64 & ARM64 runtime with WSL2 worktree isolation and GPU acceleration." },
+            { icon: "laptop_mac", title: "macOS Apple Silicon", desc: "Native binary with unified memory optimization and Metal inference." },
+            { icon: "dns", title: "Local Ollama / vLLM", desc: "100% air-gapped local execution with zero network egress." },
           ].map((item) => (
-            <div key={item.title} className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div key={item.title} className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary mb-4">
                 <span className="material-symbols-outlined">{item.icon}</span>
               </div>
@@ -210,11 +219,11 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
           ))}
         </div>
 
-        <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 md:p-8 shadow-sm">
+        <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 md:p-8 shadow-sm max-w-4xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
               <h3 className="text-lg font-semibold text-on-surface">BYO-Brain Model Matrix</h3>
-              <p className="text-xs text-on-surface-variant">Hot-swap reasoning, coding, and verification models per agent without restarting your pod.</p>
+              <p className="text-xs text-on-surface-variant">Hot-swap reasoning, coding, and verification models per agent.</p>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/40 text-[11px] font-semibold text-on-surface-variant">
               <span className="material-symbols-outlined text-[14px] text-primary">key</span>
@@ -239,7 +248,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
             </div>
             <div className="grid grid-cols-2 gap-4 mt-4">
               <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-4 shadow-sm">
-                <p className="text-[11px] font-semibold text-on-surface-variant uppercase mb-1">Jocasta Storage Fabric</p>
+                <p className="text-[11px] font-semibold text-on-surface-variant uppercase mb-1">Nova Storage Fabric</p>
                 <p className="font-serif text-2xl font-medium text-on-surface">14.2 MB RAM</p>
                 <p className="text-xs text-on-surface-variant">Zero-copy local state footprint</p>
               </div>
@@ -253,16 +262,21 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
 
           <div className="lg:col-span-5 space-y-6">
             <div>
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDucBhStjqq3hGHIiFrvDtzVenq6JK_VV9DioSR1PUgksmWNd89phJa4LF-jvWE5LEU6_BYwQPzB9zGrW42rdp6bVQ_qItNfh_H9kBCvlrl70STrA2c8xCcfDkEGNwkROAjppderIsk-KANlJG9uwRI54FOJLkjbzV3OcPTBrXMMeTrCIgSuR_rmBot4dCcORCZmqyEYUZX98ZARIapDF1VUJ9wYzHukqAg8WGhPspCEv55GDIcJhQ"
+                alt="Contessa Thinking"
+                className="w-24 h-24 object-contain mix-blend-multiply mb-2 animate-float-slow"
+              />
               <p className="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">The Verification Spine</p>
               <h2 className="font-serif text-3xl md:text-4xl font-medium text-on-surface mb-3">Never trust a diff you haven't seen run.</h2>
-              <p className="text-sm text-on-surface-variant">Every pull request generated by Contessa is executed end-to-end in a headless browser, recorded at 1080p, and sealed with an Ed25519 signature.</p>
+              <p className="text-sm text-on-surface-variant">Every pull request generated by Contessa is executed end-to-end in a headless browser, recorded at 1080p, and sealed with an Ed25519 signature by Apollo.</p>
             </div>
             <div className="space-y-3.5">
               {[
                 { t: "1. Isolated Git Worktree Execution", d: "Parallel branches never collide with your active working directory." },
                 { t: "2. Headless Playwright Video Proof", d: "Full 1080p visual playback of every user flow and assertion." },
                 { t: "3. Ed25519 Cryptographic Sealing", d: "Tamper-evident provenance binding code diff, test log, and video." },
-                { t: "4. Jocasta Local Storage Fabric", d: "Deterministic local indexing with 0.00 B cloud telemetry." },
+                { t: "4. Nova Local Storage Fabric", d: "Deterministic local indexing with 0.00 B cloud telemetry." },
               ].map((step) => (
                 <div key={step.t} className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-4 shadow-sm">
                   <h4 className="text-sm font-medium text-on-surface mb-1">{step.t}</h4>
@@ -277,6 +291,11 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
       {/* The 10-Agent Contessa Pod */}
       <section className="py-20 px-4 max-w-6xl mx-auto" id="agents">
         <div className="text-center max-w-2xl mx-auto mb-12">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzFKl_XYLfNhrIRD5Bb98u-weF4UgXZ8Af8FxgSFdRpzVrrfFXrMf7MDMGuSwCcXOWDkLjmUQ4te5zgNq0YXFN-DdCBZPHhSiXuOSI9JSOiEOucXYvEV4LqWSCG47GSTjyjsSAsgy71PlfiWAyz0R33PkvfQPe9LMSQ6K6k7MXhkyd7m0CVUoUaPOtYrH_slxFRJBE1DQ8Vg0FKA9uYaDvdsJqA_hiWxtnG-cesPFHHQBFZeg0DT0"
+            alt="Contessa Orchestrating"
+            className="w-28 h-28 md:w-32 md:h-32 object-contain mix-blend-multiply mx-auto mb-3 animate-float-slow"
+          />
           <p className="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">The 10-Agent Contessa Pod</p>
           <h2 className="font-serif text-3xl md:text-4xl font-medium text-on-surface mb-3">Ten specialized minds. One cohesive pod.</h2>
           <p className="text-sm text-on-surface-variant">Each agent owns a distinct phase of the software lifecycle, collaborating autonomously inside your local workstation.</p>
@@ -297,30 +316,27 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-2.5 shadow-sm">
-              <img className="w-full rounded-lg object-cover h-44" src="/images/image_3.png" alt="Workstation setup" />
+              <img className="w-full rounded-lg object-cover h-44" src="/images/image_3.png" alt="Desktop setup" />
             </div>
             <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-2.5 shadow-sm">
-              <img className="w-full rounded-lg object-cover h-44" src="/images/image_4.png" alt="Smartphone triage" />
-            </div>
-            <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-2.5 shadow-sm">
-              <img className="w-full rounded-lg object-cover h-44" src="/images/image_5.png" alt="Smartwatch approval" />
+              <img className="w-full rounded-lg object-cover h-44" src="/images/image_4.png" alt="Desktop card view" />
             </div>
           </div>
 
           <div className="lg:col-span-5 bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 md:p-8 shadow-sm">
-            <p className="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">Multi-Device Decision &amp; Approval</p>
+            <p className="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">Decision &amp; Approval</p>
             <h2 className="font-serif text-2xl font-medium text-on-surface mb-2">Interactive Policy Gates</h2>
-            <p className="text-xs text-on-surface-variant mb-6">Configure exactly when Contessa pauses for human-in-the-loop approval across desktop, mobile, and watch.</p>
+            <p className="text-xs text-on-surface-variant mb-6">Configure exactly when Contessa pauses for human-in-the-loop approval across worktrees and verification gates.</p>
             <div className="space-y-3">
-              {gates.map((gate, i) => (
-                <label key={gate.title} className="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low/70 border border-outline-variant/40 cursor-pointer hover:bg-surface-container-low transition-colors">
+              {gates.map((g, i) => (
+                <label key={g.title} className="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low/70 border border-outline-variant/40 cursor-pointer hover:bg-surface-container-low transition-colors">
                   <div>
-                    <p className="text-sm font-medium text-on-surface">{gate.title}</p>
-                    <p className="text-xs text-on-surface-variant">{gate.desc}</p>
+                    <p className="text-sm font-medium text-on-surface">{g.title}</p>
+                    <p className="text-xs text-on-surface-variant">{g.desc}</p>
                   </div>
                   <input
                     type="checkbox"
-                    checked={gate.enabled}
+                    checked={g.enabled}
                     onChange={() => toggleGate(i)}
                     className="h-5 w-5 rounded border-outline-variant text-primary-container focus:ring-primary-container"
                   />
@@ -334,6 +350,11 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
       {/* Licensing & Wave 1 Waitlist */}
       <section className="py-20 px-4 max-w-6xl mx-auto" id="licensing">
         <div className="text-center max-w-2xl mx-auto mb-10">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0NV5YQSohcSR5dP0awVkTrc5EUEe6YVELILIDUm17WgvIA8G5PdVkLy2ekQUxz0VJXK60hk8YEmz3YAzH4XwbSEpDQwxi3TkmJS5AxsIgv6hwuU-UKVBnsaZJU60bGGnXluQOoC9HCZmGAF2sh2KeWnVP-9qS1wCpqom3ty4eu1a4kwcV3yaEahdu_HcBeGOLZoiJeek-6KUJi2xYtBVTZkSrZX_8dZ8zE_cS8h8kAwVNa17wwWo"
+            alt="Contessa Greeting"
+            className="w-24 h-24 md:w-28 md:h-28 object-contain mix-blend-multiply mx-auto mb-3 animate-float-slow"
+          />
           <p className="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">Flat Workstation Licensing</p>
           <h2 className="font-serif text-3xl md:text-4xl font-medium text-on-surface mb-3">Predictable licensing. Zero token markups.</h2>
           <p className="text-sm text-on-surface-variant">You own your hardware and your API keys. Pay a flat workstation fee for the Contessa pod runtime.</p>
@@ -346,11 +367,12 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
               <span className="font-semibold text-primary">50% Emerging SMB &amp; India PPP Discount</span> automatically applied at checkout for eligible regions and bootstrapped teams.
             </p>
           </div>
-          <button type="button" onClick={() => onOpenWaitlist("Solo")} className="text-sm font-medium text-primary hover:underline whitespace-nowrap">
+          <button type="button" onClick={() => onOpenWaitlist("Founder Mode")} className="text-sm font-medium text-primary hover:underline whitespace-nowrap">
             Claim PPP Eligibility →
           </button>
         </div>
 
+        {/* Pricing Tiers (Matching Master Plan: Founder Mode, Pro Lead, Team Studio, Enterprise Sovereign) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
           {[
             { name: "Founder Mode", price: "$0", unit: "/forever", desc: "Free Open Core for solo builders & OSS contributors.", items: ["• Top-Bezel Contessa Notch HUD", "• Isolated Git Worktree engine", "• Local SQLite + BYO-API Keys"], cta: "Start Free", pop: false },
@@ -367,7 +389,7 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
             >
               {p.pop && (
                 <span className="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold">
-                  Popular
+                  Most Popular
                 </span>
               )}
               <div>
@@ -398,7 +420,14 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
         <div className="max-w-3xl mx-auto mb-12" id="faq">
           <div className="text-center mb-10">
             <p className="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">Frequently Asked Questions</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-on-surface">Questions, answered.</h2>
+            <div className="inline-flex items-center justify-center gap-4">
+              <h2 className="font-serif text-3xl md:text-4xl font-medium text-on-surface">Questions, answered.</h2>
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZJuAba9DEy0Sc3wIzi8IREVY1FrnVxrh-4Ft463WdA9GgfXRtqi83PymRvSl7tUZuLmcrxqXhKyhkotQyr29GwTHRZxpmJxI7itNn3spXCiimDjlLGsYyF_lJVE56MXWxNJ-qd93jTzOA4LbuwcNnP8BAFmGxwSXliGY0aNccblsK6LGAAtzDgtD3czHSnDjlmeQbEm1YisidZaJ9NMlucBj7wGAbIJW-exueA2_B8ujjW6tb2VY"
+                alt="Contessa Doubts"
+                className="w-24 h-24 object-contain mix-blend-multiply shrink-0"
+              />
+            </div>
           </div>
           <div className="space-y-3">
             {FAQS.map((f) => (
@@ -413,11 +442,16 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
           </div>
         </div>
 
-        <div className="px-4 max-w-4xl mx-auto text-center py-6">
-          <h2 className="font-serif text-3xl md:text-4xl font-medium text-primary">Make room for autonomous execution.</h2>
+        <div className="px-4 max-w-4xl mx-auto text-center py-8">
+          <h2 className="font-serif text-3xl md:text-4xl font-medium text-primary mt-8">Make room for autonomous execution.</h2>
         </div>
 
-        <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-8 md:p-10 shadow-sm max-w-3xl mx-auto text-center" id="waitlist">
+        <div className="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-8 md:p-10 shadow-sm max-w-3xl mx-auto text-center relative overflow-hidden" id="waitlist">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTK6gCdEIBNVzvGC8yo7JgbSQ6ZolOX_btzk9mEmblR73eoj5rjifbZJU7xiLsjBqZ1QtmwEi8fVNcRCEqhZHoCMNtqm2NbHsaq0jF5Yeg7ovpgciC7fa-DfvilwgBVzCUnQ_pcijsU02UG5l-uYQ4tcZJi1MERGH_025EImDvoWYjSSDKVZ2qsYta7UPf220buoOyFs3v15Sm5BJyw7vcl_3OO7hyumznWTUsDxT23pa7Anjcecc"
+            alt="Contessa Success"
+            className="w-24 h-24 object-contain mix-blend-multiply mx-auto mb-4 relative z-10"
+          />
           <p className="text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">Wave 1 Access</p>
           <h3 className="font-serif text-2xl font-medium text-on-surface mb-2">Reserve your Contessa Workstation</h3>
           <p className="text-sm text-on-surface-variant mb-6">Wave 1 invites roll out weekly to engineering leads and solo builders.</p>
