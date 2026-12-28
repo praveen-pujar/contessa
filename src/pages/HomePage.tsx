@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { LiveNotchDemoCard } from "../components/LiveNotchDemoCard";
 
 interface HomePageProps {
   onOpenWaitlist: (plan?: string, email?: string) => void;
@@ -188,6 +189,8 @@ export function HomePage({ onOpenWaitlist }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <LiveNotchDemoCard />
 
       {/* Native Runtimes & BYO-Brain */}
       <section className="py-20 px-4 max-w-6xl mx-auto">
