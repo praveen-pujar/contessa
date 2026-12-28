@@ -1,6 +1,6 @@
 # ℭ𝔬𝔫𝔱𝔢𝔰𝔰𝔞 — Contessa Council
 
-> The Sovereign, Local-First Autonomous AI Engineering Workstation.  
+> The Sovereign, Local-First Autonomous AI Engineering Workstation official website 
 > Status: Wave 1 Waitlist Open -> https://contessa-council.vercel.app/
 
 Stop reviewing unverified AI slop. Command a 10-agent engineering pod running natively on your machine with isolated Git worktrees, 1080p Playwright video proofs, and 0.00 B cloud telemetry.
