@@ -1,5 +1,5 @@
 // src/components/LiveNotchDemoCard.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 
 export function LiveNotchDemoCard() {
   const [isOpen, setIsOpen] = useState(false);
